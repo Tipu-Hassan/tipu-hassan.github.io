@@ -162,7 +162,7 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
   <article class="proj">
     <div>
       <span class="status">In progress · Dec 2026</span>
-      <h3>TJU, Tipu's Jacket Unit</h3>
+      <h3>TJU, Tipu's Jacket infoUnit</h3>
       <p>A custom 4-layer wearable board that pairs a Nordic nRF52840 Bluetooth chip with a low-power e-ink screen, powered by a rechargeable Li-Po battery over USB-C.</p>
       <p>The hardest part was the chip itself. The bare nRF52840 only comes in a 73-pad aQFN package with two staggered rows of pads, and I wanted to build it on standard JLCPCB assembly without paying for HDI, microvias or via-in-pad. That meant careful escape routing out of the inner pad row, narrow neck-down traces only where needed, and several rounds of manufacturing checks to clear real clearance problems.</p>
       <p>I also designed the 2.4 GHz antenna area with a keep-out on every layer, chose crystals to match their load capacitors, and cleaned up the parts list and placement file so JLCPCB could assemble two boards from my files.</p>
