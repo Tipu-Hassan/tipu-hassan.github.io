@@ -74,14 +74,14 @@ section{padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
 footer{padding-block:28px;color:var(--soft);font-size:14px}
 .note{font-size:13px;color:var(--soft);margin-top:12px}
 @media(max-width:820px){.hero .wrap,.about,.proj{grid-template-columns:minmax(0,1fr)}}
-</style>
+.now{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:8px;max-width:720px}.now ul{list-style:none;margin:12px 0 0;padding:0}.now li{padding:6px 0 6px 30px;position:relative}.now li::before{position:absolute;left:0;font-weight:800}.now li.done::before{content:"\2713";color:var(--brown);opacity:0;transform:scale(.3);transition:opacity .35s,transform .35s}.now li.doing::before{content:"\2192";color:var(--mag)}.now.seen li.done::before{opacity:1;transform:scale(1)}.now.seen li.done:nth-child(2)::before{transition-delay:.35s}.now.seen li.done:nth-child(3)::before{transition-delay:.7s}.handdraw{width:100%;max-width:260px;height:auto;display:block;margin:8px 0 16px}.handdraw .f{stroke:var(--ink);stroke-width:14;stroke-linecap:round;stroke-linejoin:round;fill:none}.handdraw .palm{fill:var(--card);stroke:var(--ink);stroke-width:4}.pics img{cursor:zoom-in}#viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:24px}#viewer.open{display:flex}#viewer img{max-width:100%;max-height:100%;border-radius:6px}#viewer button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;font-size:24px;background:#fff;color:#000;border:0;border-radius:22px;cursor:pointer}@media(prefers-reduced-motion:reduce){.now li.done::before{transition:none}}</style>
 </head>
 <body>
-<header><div class="wrap"><nav aria-label="Sections"><b>Tipu Hassan</b><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="wrap"><nav aria-label="Sections"><b>Tipu Hassan</b><a href="#about">About</a><a href="#skills">Skills</a><a href="#now">Now</a><a href="#projects">Projects</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
   <div>
-    <h1>I design small wireless devices, from schematic to assembled board.</h1>
+    <h1>Engineering student who loves robotics, music and making things.</h1>
     <p class="lead">Mechatronics student at Ontario Tech University, building toward robotics, embedded systems and control. Right now: custom PCBs, Bluetooth Low Energy and e-ink displays.</p>
     <div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
   </div>
@@ -157,7 +157,7 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
   <div class="skills" id="skillList"></div>
 </div></section>
 
-<section id="projects"><div class="wrap">
+<section id="now"><div class="wrap"><h2>Now working on</h2><div class="now"><h3>TJU, Tipu's Jacket infoUnit</h3><p class="tag">Bigger task: Build a wearable e-ink info case from scratch</p><ul><li class="done">Designed the circuit board</li><li class="done">Got the board files ready to order</li><li class="done">Designed the case</li><li class="doing">Get the boards made, then write the firmware</li></ul></div></div></section><section id="projects"><div class="wrap">
   <h2>Projects</h2>
   <article class="proj">
     <div>
@@ -173,7 +173,7 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
   <article class="proj" style="margin-top:20px">
     <div>
       <span class="status">Grade 12 robotics · Nov to Dec 2025</span>
-      <h3>Motorized robotic hand</h3>
+      <h3>Motorized robotic hand</h3><svg class="handdraw" viewBox="0 0 260 240" role="img" aria-label="Drawing of the robotic hand closing its fingers"><rect class="palm" x="60" y="130" width="140" height="100" rx="18"/><g id="fingers"><path class="f" data-x="80" d="M80 130 V40"/><path class="f" data-x="113" d="M113 130 V25"/><path class="f" data-x="146" d="M146 130 V30"/><path class="f" data-x="179" d="M179 130 V50"/><path class="f" data-x="40" data-thumb="1" d="M62 170 L20 130"/></g></svg>
       <p>A 3D printed robotic hand whose fingers are pulled by servo-driven strings that work like tendons, with rubber bands acting as ligaments to spring each joint back. The brief was to build an anatomically accurate hand that could hold a 250 g ball. My team of three took it on as the optional harder challenge in our grade 12 robotics course and built it in about six weeks.</p>
       <p>I led the project: I managed the CAD work across the team, gave direction on the design and kept us on track for the deadline, while my teammates' ideas shaped where the design ended up. In Fusion 360 I designed the forearm, which holds the hand on a skateboard bearing and houses the servos, plus the base of the arm and the housing for our PCB.</p>
       <p>I also designed that PCB. Running the servos from a breadboard made them stall, and a perfboard test showed current and wire size were the problem, so I designed a Raspberry Pi Pico shield in EasyEDA with thick power traces, a ground plane, decoupling and bulk capacitors, and a pull-down resistor on each servo's signal line. After a second revision and DRC and DFM checks, the boards arrived, and once soldered they drove every servo at the same time with no stalling.</p>
@@ -229,7 +229,7 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 Tipu Hassan</div></footer>
+<footer><div class="wrap">© 2026 Tipu Hassan · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div></footer>
 
 <script>
 {
@@ -257,5 +257,5 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
   document.getElementById('steps').innerHTML=steps.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
 }
 </script>
-</body>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" aria-label="Close">&times;</button><img alt=""></div> <script> (function(){ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; var now=document.querySelector('.now'); if(now){ if(reduce||!('IntersectionObserver' in window)){now.classList.add('seen')} else{new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){now.classList.add('seen');o.disconnect()}})},{threshold:.5}).observe(now)} } var hand=document.querySelector('.handdraw'); if(hand){ var fs=hand.querySelectorAll('.f'); fs.forEach(function(p){if(!p.dataset.thumb){p.dataset.len=130-(+p.getAttribute('d').split('V')[1])}}); function draw(t){ fs.forEach(function(p){ if(p.dataset.thumb){p.setAttribute('d','M62 170 L'+(20+t*55)+' '+(130+t*25));return} var x=+p.dataset.x,h=+p.dataset.len/2,a=t*Math.PI*0.9,my=130-h; var ex=x+Math.sin(a)*h,ey=my-Math.cos(a)*h; p.setAttribute('d','M'+x+' 130 L'+x+' '+my+' L'+ex.toFixed(1)+' '+ey.toFixed(1)); }); } function onScroll(){ var r=hand.getBoundingClientRect(),vh=innerHeight; var t=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.9)-0.2)); draw(reduce?0:t); } draw(0);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll(); } var v=document.getElementById('viewer'),vi=v&&v.querySelector('img'),last; if(v){ document.querySelectorAll('.pics img').forEach(function(img){ img.tabIndex=0; function open(){last=img;vi.src=img.src;vi.alt=img.alt;v.classList.add('open');v.querySelector('button').focus()} img.addEventListener('click',open); img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}); }); function close(){v.classList.remove('open');vi.removeAttribute('src');if(last)last.focus()} v.addEventListener('click',function(e){if(e.target!==vi)close()}); addEventListener('keydown',function(e){if(e.key==='Escape'&&v.classList.contains('open'))close()}); } })(); </script></body>
 </html>
