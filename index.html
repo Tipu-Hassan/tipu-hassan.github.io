@@ -100,6 +100,8 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
 .brand .lg-w{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand .lg-b{display:none}:root:not([data-theme=light]) .brand .lg-w{display:block}}
 :root[data-theme=dark] .brand .lg-b{display:none}:root[data-theme=dark] .brand .lg-w{display:block}
+.aibadge{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--bg);background:var(--mag);padding:4px 10px;border-radius:4px;margin:0 8px 10px 0}
+.pics.wide img{aspect-ratio:auto;object-fit:contain}
 </style>
 </head>
 <body>
@@ -154,6 +156,25 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
       <ol class="steps" id="steps"></ol>
     </div>
     <dl class="specs" id="specs"></dl>
+  </article>
+  <article class="proj" style="margin-top:20px">
+    <div>
+      <span class="aibadge">AI-only project</span><span class="status">Experiment · Jan 2027</span>
+      <h3>AI ESP32-S3 Robotics Board</h3>
+      <p>The main point of this project was to test the limits of AI. I gave the ideas and made the calls, and AI did all of the design work: the schematic, choosing parts, placing and routing the board, and running the manufacturing checks.</p>
+      <p>The board runs a 6-servo robot arm, like the SO-ARM 102. It powers STS3215 bus servos from a 3S LiPo or a 12 V supply, with a switch for 12 V or 5 V servos, a low-battery cutoff, an E-stop input, two PWM servo outputs and a power port for a camera at the claw. An ESP32-S3 dev board handles the logic over USB and Wi-Fi.</p>
+      <div class="pics wide">
+        <figure><img src="servo-board-front.webp" alt="Front of the white AI ESP32-S3 Robotics Board with the ESP32-S3 dev board, power input and servo ports" loading="lazy"><figcaption>Front of the board</figcaption></figure>
+        <figure><img src="servo-board-back.webp" alt="Back of the board with its title, description and Tipu's TH logo" loading="lazy"><figcaption>Back, with the title and logo</figcaption></figure>
+      </div>
+    </div>
+    <dl class="specs">
+      <dt>Made by</dt><dd>AI, directed by me</dd>
+      <dt>Board</dt><dd>2-layer, 140 x 116 mm</dd>
+      <dt>Brain</dt><dd>ESP32-S3 dev board</dd>
+      <dt>Servos</dt><dd>6x STS3215 serial bus</dd>
+      <dt>Power</dt><dd>3S LiPo or 12 V DC</dd>
+    </dl>
   </article>
   <article class="proj" style="margin-top:20px">
     <div>
@@ -214,7 +235,7 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 Tipu Hassan · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div></footer>
+<footer><div class="wrap">© 2027 Tipu Hassan · Last updated: <time datetime="2027-01-02">January 2, 2027</time></div></footer>
 
 <script>
 {
